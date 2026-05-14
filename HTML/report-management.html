@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Report Management - WearX</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="flex h-screen bg-gray-100 text-gray-800">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-lg flex flex-col fixed h-full">
+    <div class="p-6">
+      <h1 class="text-2xl font-bold text-center text-purple-700">WearX</h1>
+    </div>
+    <nav class="flex-1 space-y-1 px-2">
+      <a href="live-orders.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-shopping-cart mr-3"></i> Live Orders</a>
+      <a href="product-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-box mr-3"></i> Product Management</a>
+      <a href="user-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-users mr-3"></i> User Management</a>
+      <a href="sales-analysis.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-chart-line mr-3"></i> Sales Analysis</a>
+      <a href="report-management.html" class="flex items-center p-3 bg-purple-600 text-white rounded"><i class="fas fa-file-alt mr-3"></i> Report Management</a>
+      <a href="content-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-edit mr-3"></i> Content Management</a>
+      <a href="payment-setup.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-credit-card mr-3"></i> Payment Setup</a>
+      <a href="profile.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-user mr-3"></i> Profile</a>
+      <a href="INDE.HTML" class="mt-auto flex items-center p-3 hover:bg-red-100 rounded text-red-500"><i class="fas fa-sign-out-alt mr-3"></i> Logout</a>
+    </nav>
+  </aside>
+
+ <!-- Main content -->
+ <main class="ml-64 w-full p-6 transition-all">
+  <!-- Header -->
+  <header class="bg-white shadow px-6 py-4 flex justify-between items-center rounded">
+    <h2 class="text-2xl font-bold text-purple-700">Product Management</h2>
+    <div class="flex items-center space-x-4">
+      <span>Admin</span>
+      <img src="https://i.pravatar.cc/100" class="w-10 h-10 rounded-full" />
+    </div>
+  </header>
+    
+  
+
+  <!-- User Section -->
+  <div id="section-user" class="m-6 hidden">
+    <h2 class="text-xl font-bold mb-2">User Report</h2>
+    <p class="text-gray-600">User-specific reports and stats go here.</p>
+  </div>
+  
+  <!-- Sales Section -->
+  <div id="section-sales" class="mt-6 hidden">
+    <h2 class="text-xl font-bold mb-2">Sales Report</h2>
+    <p class="text-gray-600">Sales-related analytics will be displayed here.</p>
+  </div>
+  
+  <!-- Regional Section -->
+  <div id="section-regional" class="mt-6 hidden">
+    <h2 class="text-xl font-bold mb-2">Regional Report</h2>
+    <p class="text-gray-600">Regional performance charts and stats go here.</p>
+  </div>
+  
+  <!-- Payment Section -->
+  <div id="section-payment" class="mt-6 hidden">
+    <h2 class="text-xl font-bold mb-2">Payment Report</h2>
+    <p class="text-gray-600">Breakdown of payment methods and transactions.</p>
+  </div>
+  
+
+  
+    <!-- User Report Overview -->
+<div class="bg-white p-6 rounded shadow space-y-6 mt-6">
+    <!-- Header -->
+    <div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">User Report Overview</h2>
+      <p class="text-sm text-gray-500">Updated on April 6, 2025</p>
+    </div>
+  
+    <!-- Key Metrics -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="p-4 border rounded shadow-sm">
+        <p class="text-gray-600 text-sm">Total Registered Users</p>
+        <h3 class="text-2xl font-semibold text-indigo-600">4,320</h3>
+      </div>
+      <div class="p-4 border rounded shadow-sm">
+        <p class="text-gray-600 text-sm">New Signups (April)</p>
+        <h3 class="text-2xl font-semibold text-green-600">254</h3>
+      </div>
+      <div class="p-4 border rounded shadow-sm">
+        <p class="text-gray-600 text-sm">Blocked Accounts</p>
+        <h3 class="text-2xl font-semibold text-red-500">58</h3>
+      </div>
+      <div class="p-4 border rounded shadow-sm">
+        <p class="text-gray-600 text-sm">Active Users</p>
+        <h3 class="text-2xl font-semibold text-blue-600">3,875</h3>
+      </div>
+      <div class="p-4 border rounded shadow-sm">
+        <p class="text-gray-600 text-sm">Top City (by Users)</p>
+        <h3 class="text-lg font-medium text-purple-700">Chennai (923 users)</h3>
+      </div>
+      <div class="p-4 border rounded shadow-sm">
+        <p class="text-gray-600 text-sm">User Growth Rate</p>
+        <h3 class="text-lg font-medium text-green-700">+6.4% this month</h3>
+      </div>
+    </div>
+  
+    <!-- Activity Summary -->
+    <div class="mt-6">
+      <h4 class="text-lg font-semibold mb-2 text-gray-800">User Activity Summary</h4>
+      <ul class="list-disc list-inside text-gray-700 space-y-1">
+        <li>85% of users logged in at least once this month</li>
+        <li>Most active time: 6 PM – 9 PM (evenings)</li>
+        <li>Highest daily login: April 1st (620 logins)</li>
+      </ul>
+    </div>
+  
+    
+  
+    <!-- Footer Note -->
+    <p class="text-xs text-gray-500 mt-4">
+      Note: Active users are those who logged in within the last 30 days. Growth rate calculated based on last 3-month average.
+    </p>
+  </div>
+  
+
+    <!-- Export Buttons -->
+    <div class="flex justify-end gap-4 mb-4">
+      <button onclick="exportCSV()" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"><i class="fas fa-file-csv mr-2"></i>Export CSV</button>
+      <button onclick="window.print()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"><i class="fas fa-print mr-2"></i>Print</button>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div class="bg-white p-4 rounded shadow">
+        <canvas id="lineChart" class="h-40"></canvas>
+      </div>
+      <div class="bg-white p-4 rounded shadow">
+        <canvas id="barChart" class="h-40 W"></canvas>
+      </div>
+      
+    </div>
+
+    <!-- Tables -->
+    <div class="bg-white rounded shadow overflow-x-auto mb-6">
+      <h2 class="text-lg font-semibold px-4 py-3 border-b">Recent Transactions</h2>
+      <table class="w-full table-auto text-left">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="p-4">Order ID</th>
+            <th class="p-4">User</th>
+            <th class="p-4">Amount</th>
+            <th class="p-4">Date</th>
+            <th class="p-4">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">#ORD101</td>
+            <td class="p-4">Ravi Kumar</td>
+            <td class="p-4">₹1,999</td>
+            <td class="p-4">2025-04-05</td>
+            <td class="p-4 text-green-600">Completed</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">#ORD102</td>
+            <td class="p-4">Arun Raj</td>
+            <td class="p-4">₹999</td>
+            <td class="p-4">2025-04-06</td>
+            <td class="p-4 text-yellow-600">Pending</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bg-white rounded shadow overflow-x-auto">
+      <h2 class="text-lg font-semibold px-4 py-3 border-b">Blocked Users</h2>
+      <table class="w-full table-auto text-left">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="p-4">User</th>
+            <th class="p-4">Phone</th>
+            <th class="p-4">Location</th>
+            <th class="p-4">Blocked Since</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">Arun Raj</td>
+            <td class="p-4">9123456789</td>
+            <td class="p-4">Chennai</td>
+            <td class="p-4">2025-02-10</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Export CSV Script -->
+  <script>
+    function exportCSV() {
+      const csv = "Order ID,User,Amount,Date,Status\n" +
+        "#ORD101,Ravi Kumar,1999,2025-04-05,Completed\n" +
+        "#ORD102,Arun Raj,999,2025-04-06,Pending";
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "report_data.csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Chart.js - Setup Charts
+    const ctxLine = document.getElementById('lineChart');
+    const ctxBar = document.getElementById('barChart');
+    const ctxPie = document.getElementById('pieChart');
+    const ctxRegion = document.getElementById('regionChart');
+
+    new Chart(ctxLine, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+        datasets: [{
+          label: 'Sales (₹)',
+          data: [5000, 7000, 6000, 8000, 10000],
+          borderColor: '#7e22ce',
+          backgroundColor: 'rgba(126, 34, 206, 0.1)',
+          tension: 0.4,
+          fill: true
+        }]
+      }
+    });
+
+    new Chart(ctxBar, {
+      type: 'bar',
+      data: {
+        labels: ['Shirts', 'Trousers', 'Shoes', 'Jackets', 'Accessories'],
+        datasets: [{
+          label: 'Top Categories',
+          data: [120, 90, 150, 80, 100],
+          backgroundColor: ['#9333ea', '#6366f1', '#f97316', '#10b981', '#ef4444']
+        }]
+      }
+    });
+
+    new Chart(ctxPie, {
+      type: 'pie',
+      data: {
+        labels: ['Shirts', 'Trousers', 'Shoes', 'Jackets'],
+        datasets: [{
+          label: 'Product Share',
+          data: [25, 30, 20, 25],
+          backgroundColor: ['#facc15', '#34d399', '#60a5fa', '#fb7185']
+        }]
+      }
+    });
+
+    new Chart(ctxRegion, {
+      type: 'doughnut',
+      data: {
+        labels: ['North', 'South', 'East', 'West'],
+        datasets: [{
+          label: 'Regional Sales',
+          data: [3000, 4000, 2500, 3500],
+          backgroundColor: ['#3b82f6', '#8b5cf6', '#f97316', '#10b981']
+        }]
+      }
+    });
+
+
+
+        function showSection(section) {
+          const sections = ['product', 'user', 'sales', 'regional', 'payment'];
+          sections.forEach(s => {
+            document.getElementById(`section-${s}`).classList.add('hidden');
+            document.getElementById(`btn-${s}`).classList.remove('bg-purple-600', 'text-white');
+            document.getElementById(`btn-${s}`).classList.add('bg-gray-200', 'text-gray-800');
+          });
+      
+          document.getElementById(`section-${section}`).classList.remove('hidden');
+          document.getElementById(`btn-${section}`).classList.add('bg-purple-600', 'text-white');
+          document.getElementById(`btn-${section}`).classList.remove('bg-gray-200', 'text-gray-800');
+        }
+      
+  </script>
+</body>
+</html>

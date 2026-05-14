@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WearX | My Orders</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .overlay {
+      background-color: rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body class="flex min-h-screen bg-gray-100">
+
+   <!-- Sidebar -->
+   <aside class="w-64 bg-white shadow-md flex flex-col justify-between">
+    <div>
+      <div class="text-center py-6 border-b">
+        <h1 class="text-xl font-bold text-indigo-600">WearX</h1>
+      </div>
+    <nav class="space-y-3">
+      <a href="User Dashboard.HTML" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-indigo-100 font-medium">Dashboard</a>
+      <a href="my-orders.html" class="block px-3 py-2 rounded-md bg-indigo-100  font-semibold">My Orders</a>
+      <a href="wishlist.html" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-indigo-100 font-medium">Wishlist</a>
+      <a href="user profile.html" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-indigo-100 font-medium">Profile</a>
+ 
+    </nav>
+</div>
+<div class="p-4 border-t">
+    <a href="INDE.HTML"><button class="w-full bg-red-100 text-red-600 py-2 rounded-md hover:bg-red-200 font-medium">Logout</button></a>
+  </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="flex-1 flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm py-4 px-6 flex justify-between items-center">
+      <div>
+        <h2 class="text-2xl font-semibold text-gray-800">My Orders</h2>
+        <p class="text-sm text-gray-500">All your past and current orders</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-gray-600">Hi, <strong>Thiru</strong></span>
+        <img src="https://i.pravatar.cc/40?img=3" class="w-10 h-10 rounded-full border-2 border-indigo-500"/>
+      </div>
+    </header>
+
+    <!-- Orders Table -->
+    <main class="p-6 overflow-x-auto flex-1">
+      <table class="w-full bg-white rounded-lg shadow-md">
+        <thead class="bg-gray-200 text-gray-600">
+          <tr>
+            <th class="p-4 text-left">Product</th>
+            <th class="p-4">Date</th>
+            <th class="p-4">Amount</th>
+            <th class="p-4">Status</th>
+            <th class="p-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t hover:bg-gray-50 transition">
+            <td class="p-4 flex items-center gap-3">
+              <img src="https://via.placeholder.com/50" class="w-12 h-12 rounded-md" />
+              <div>
+                <p class="font-medium text-gray-800">POLO Slim Fit Shirt</p>
+                <p class="text-sm text-gray-400">#ORD1234</p>
+              </div>
+            </td>
+            <td class="text-center">April 5, 2025</td>
+            <td class="text-center">₹999</td>
+            <td class="text-center">
+              <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">Delivered</span>
+            </td>
+            <td class="text-center">
+              <button onclick="openPopup()" class="text-indigo-600 font-medium hover:underline">View</button>
+            </td>
+          </tr>
+          <!-- Add more rows as needed -->
+          <tbody>
+            <!-- Order 1 -->
+            <tr class="border-t hover:bg-gray-50 transition">
+              <td class="p-4 flex items-center gap-3">
+                <img src="https://via.placeholder.com/50/0000FF/FFFFFF?text=PO" class="w-12 h-12 rounded-md" />
+                <div>
+                  <p class="font-medium text-gray-800">POLO Slim Fit Shirt</p>
+                  <p class="text-sm text-gray-400">#ORD1234</p>
+                </div>
+              </td>
+              <td class="text-center">April 5, 2025</td>
+              <td class="text-center">₹999</td>
+              <td class="text-center">
+                <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">Delivered</span>
+              </td>
+              <td class="text-center">
+                <button onclick="openPopup()" class="text-indigo-600 font-medium hover:underline">View</button>
+              </td>
+            </tr>
+          
+            <!-- Order 2 -->
+            <tr class="border-t hover:bg-gray-50 transition">
+              <td class="p-4 flex items-center gap-3">
+                <img src="https://via.placeholder.com/50/FF5733/FFFFFF?text=WE" class="w-12 h-12 rounded-md" />
+                <div>
+                  <p class="font-medium text-gray-800">WES Casual Hoodie</p>
+                  <p class="text-sm text-gray-400">#ORD1235</p>
+                </div>
+              </td>
+              <td class="text-center">March 28, 2025</td>
+              <td class="text-center">₹1,499</td>
+              <td class="text-center">
+                <span class="px-3 py-1 bg-yellow-100 text-yellow-600 rounded-full text-sm">Processing</span>
+              </td>
+              <td class="text-center">
+                <button onclick="openPopup()" class="text-indigo-600 font-medium hover:underline">View</button>
+              </td>
+            </tr>
+          
+            <!-- Order 3 -->
+            <tr class="border-t hover:bg-gray-50 transition">
+              <td class="p-4 flex items-center gap-3">
+                <img src="https://via.placeholder.com/50/28A745/FFFFFF?text=ET" class="w-12 h-12 rounded-md" />
+                <div>
+                  <p class="font-medium text-gray-800">ETA Linen Shirt</p>
+                  <p class="text-sm text-gray-400">#ORD1236</p>
+                </div>
+              </td>
+              <td class="text-center">March 15, 2025</td>
+              <td class="text-center">₹1,199</td>
+              <td class="text-center">
+                <span class="px-3 py-1 bg-red-100 text-red-600 rounded-full text-sm">Cancelled</span>
+              </td>
+              <td class="text-center">
+                <button onclick="openPopup()" class="text-indigo-600 font-medium hover:underline">View</button>
+              </td>
+            </tr>
+          
+            <!-- Order 4 -->
+            <tr class="border-t hover:bg-gray-50 transition">
+              <td class="p-4 flex items-center gap-3">
+                <img src="https://via.placeholder.com/50/FFC300/000000?text=JN" class="w-12 h-12 rounded-md" />
+                <div>
+                  <p class="font-medium text-gray-800">Jeans Regular Fit</p>
+                  <p class="text-sm text-gray-400">#ORD1237</p>
+                </div>
+              </td>
+              <td class="text-center">March 8, 2025</td>
+              <td class="text-center">₹1,899</td>
+              <td class="text-center">
+                <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">Delivered</span>
+              </td>
+              <td class="text-center">
+                <button onclick="openPopup()" class="text-indigo-600 font-medium hover:underline">View</button>
+              </td>
+            </tr>
+          
+            <!-- Order 5 -->
+            <tr class="border-t hover:bg-gray-50 transition">
+              <td class="p-4 flex items-center gap-3">
+                <img src="https://via.placeholder.com/50/8E44AD/FFFFFF?text=JK" class="w-12 h-12 rounded-md" />
+                <div>
+                  <p class="font-medium text-gray-800">Winter Bomber Jacket</p>
+                  <p class="text-sm text-gray-400">#ORD1238</p>
+                </div>
+              </td>
+              <td class="text-center">February 27, 2025</td>
+              <td class="text-center">₹2,599</td>
+              <td class="text-center">
+                <span class="px-3 py-1 bg-yellow-100 text-yellow-600 rounded-full text-sm">Processing</span>
+              </td>
+              <td class="text-center">
+                <button onclick="openPopup()" class="text-indigo-600 font-medium hover:underline">View</button>
+              </td>
+            </tr>
+          </tbody>
+          
+        </tbody>
+      </table>
+    </main>
+  </div>
+
+  <!-- Popup -->
+  <div id="popup" class="fixed inset-0 z-50 hidden items-center justify-center overlay">
+    <div class="bg-white w-full max-w-xl p-6 rounded-md shadow-lg relative">
+      <button onclick="closePopup()" class="absolute top-3 right-3 text-gray-400 hover:text-red-500 text-xl">&times;</button>
+      <h2 class="text-xl font-semibold mb-4 text-gray-800">Order Details</h2>
+      
+      <div class="grid grid-cols-2 gap-4 text-sm text-gray-700">
+        <div>
+          <p class="font-medium">Product:</p>
+          <p>POLO Slim Fit Shirt</p>
+        </div>
+        <div>
+          <p class="font-medium">Order ID:</p>
+          <p>#ORD1234</p>
+        </div>
+        <div>
+          <p class="font-medium">Order Date:</p>
+          <p>April 5, 2025</p>
+        </div>
+        <div>
+          <p class="font-medium">Amount Paid:</p>
+          <p>₹999</p>
+        </div>
+        <div>
+          <p class="font-medium">Payment Method:</p>
+          <p>UPI - PhonePe</p>
+        </div>
+        <div>
+          <p class="font-medium">Status:</p>
+          <p>Delivered</p>
+        </div>
+        <div class="col-span-2">
+          <p class="font-medium">Shipping Address:</p>
+          <p>23, Kumaran Street, Coimbatore, TN - 641001</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    const popup = document.getElementById('popup');
+    function openPopup() {
+      popup.classList.remove('hidden');
+      popup.classList.add('flex');
+    }
+    function closePopup() {
+      popup.classList.add('hidden');
+    }
+  </script>
+</body>
+</html>

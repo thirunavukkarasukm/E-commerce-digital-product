@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WearX Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-white">
+
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <div class="w-64 bg-white dark:bg-gray-800 fixed h-full shadow-lg">
+      <div class="p-6 text-center font-bold text-2xl">WearX</div>
+      <nav class="flex flex-col">
+        <a href="live-orders.html" class="px-6 py-3 hover:bg-purple-600 hover:text-white"><i class="fas fa-shopping-cart mr-3"></i> Live Orders</a>
+        <a href="product-management.HTML" class="px-6 py-3 hover:bg-purple-600 hover:text-white"><i class="fas fa-box mr-3"></i> Product Management</a>
+        <a href="#" class="px-6 py-3 hover:bg-purple-600 hover:text-white"><i class="fas fa-users mr-3"></i> User Management</a>
+        <a href="#" class="px-6 py-3 hover:bg-purple-600 hover:text-white"><i class="fas fa-chart-line mr-3"></i> Sales Analysis</a>
+        <a href="#" class="px-6 py-3 hover:bg-purple-600 hover:text-white"><i class="fas fa-file-alt mr-3"></i> Report Management</a>
+        <a href="#" class="px-6 py-3 hover:bg-purple-600 hover:text-white"><i class="fas fa-edit mr-3"></i> Content Management</a>
+        <a href="#" class="px-6 py-3 hover:bg-purple-600 hover:text-white"><i class="fas fa-credit-card mr-3"></i> Payment Setup</a>
+        <a href="#" class="px-6 py-3 hover:bg-purple-600 hover:text-white"><i class="fas fa-user mr-3"></i> Profile</a>
+        <a href="#" class="px-6 py-3 text-red-600 hover:bg-red-100"><i class="fas fa-sign-out-alt mr-3"></i> Logout</a>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-64">
+      <!-- Topbar -->
+      <div class="flex justify-between items-center bg-white dark:bg-gray-800 px-8 py-4 shadow">
+        <h2 class="text-2xl font-semibold">Dashboard</h2>
+        <div class="flex items-center space-x-4">
+          <span class="text-lg">Admin</span>
+          <img src="https://i.pravatar.cc/100" class="w-10 h-10 rounded-full" alt="Admin Image"/>
+        </div>
+      </div>
+
+      <!-- Page Body -->
+      <div class="p-8">
+        <h3 class="text-3xl font-bold mb-4">Welcome to WearX Admin Panel</h3>
+        <p>Use the sidebar to navigate through your admin tools and control the platform efficiently.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

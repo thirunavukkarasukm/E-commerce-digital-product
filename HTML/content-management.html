@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>WearX | Content Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .tab-content {
+            animation: fade 0.4s ease-in-out;
+        }
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .success-alert {
+            display: none;
+            background-color: #D1FAE5;
+            color: #065F46;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 flex">
+
+    <aside class="w-64 bg-white shadow-md flex flex-col fixed h-full">
+        <div class="p-6">
+            <h1 class="text-2xl font-bold text-center text-purple-700">WearX</h1>
+        </div>
+        <nav class="flex-1 space-y-1 px-2">
+            <a href="live-orders.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-shopping-cart mr-3"></i> Live Orders</a>
+            <a href="product-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-box mr-3"></i> Product Management</a>
+            <a href="user-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-users mr-3"></i> User Management</a>
+            <a href="sales-analysis.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-chart-line mr-3"></i> Sales Analysis</a>
+            <a href="report-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-file-alt mr-3"></i> Report Management</a>
+            <a href="content-management.html" class="flex items-center p-3 bg-purple-600 text-white rounded"><i class="fas fa-edit mr-3"></i> Content Management</a>
+            <a href="payment-setup.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-credit-card mr-3"></i> Payment Setup</a>
+            <a href="profile.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-user mr-3"></i> Profile</a>
+            <a href="#" class="mt-auto flex items-center p-3 hover:bg-red-100 rounded text-red-500"><i class="fas fa-sign-out-alt mr-3"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <main class="ml-64 w-full p-6 transition-all">
+        <header class="bg-white shadow px-6 py-4 flex justify-between items-center rounded">
+            <h2 class="text-2xl font-bold text-purple-700">Content Management</h2>
+            <div class="flex items-center space-x-4">
+                <span>Admin</span>
+                <img src="#" alt="img" class="w-10 h-10 rounded-full" />
+              </div>
+        </header>
+
+        <div class="flex flex-wrap gap-3 mt-4">
+            <button onclick="showSection('banner', this)" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded">Banner</button>
+            <button onclick="showSection('promo', this)" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded">Promotional Messages</button>
+            <button onclick="showSection('about', this)" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded">About / Terms</button>
+            <button onclick="showSection('announce', this)" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded">Announcements</button>
+            <button onclick="showSection('footerContact', this)" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded">Footer / Contact Info</button>
+        </div>
+
+        <div id="successAlert" class="success-alert">Saved Successfully!</div>
+
+        <div id="banner" class="tab-content hidden">
+            <h2 class="text-2xl font-semibold mt--3">Banner Management</h2>
+            <div class="bg-white p-6 rounded shadow-md space-y-4">
+                <input type="file" class="block w-full border rounded p-2">
+                <input type="file" class="block w-full border rounded p-2">
+                <input type="file" class="block w-full border rounded p-2">
+                <input type="text" placeholder="Banner Title" class="block w-full border rounded p-2">
+                <textarea placeholder="Banner Description" class="block w-full border rounded p-2 h-24"></textarea>
+                <button onclick="showSuccess()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Upload Banner</button>
+            </div>
+        </div>
+
+        <div id="promo" class="tab-content hidden">
+            <h2 class="text-2xl font-semibold mb-3">Promotional Messages</h2>
+            <div class="bg-white p-6 rounded shadow-md space-y-4">
+                <input type="text" placeholder="Promotion Title" class="block w-full border rounded p-2">
+                <textarea placeholder="Message Content" class="block w-full border rounded p-2 h-24"></textarea>
+                <label class="flex items-center space-x-2">
+                    <input type="checkbox" class="form-checkbox">
+                    <span>Show this message on homepage</span>
+                </label>
+                <button onclick="showSuccess()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Save Message</button>
+            </div>
+        </div>
+
+        <div id="blog" class="tab-content hidden">
+            <h2 class="text-2xl font-semibold mb-3"></h2>
+            <div class="bg-white p-6 rounded shadow-md space-y-4">
+                <input type="text" placeholder="Article Title" class="block w-full border rounded p-2">
+                <textarea placeholder="Content Body" class="block w-full border rounded p-2 h-40"></textarea>
+                <input type="text" placeholder="Author Name" class="block w-full border rounded p-2">
+                <button onclick="showSuccess()" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">Publish Article</button>
+            </div>
+        </div>
+
+        <div id="about" class="tab-content hidden">
+            <h2 class="text-2xl font-semibold mb-3">About Us / Terms & Conditions</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded shadow-md space-y-4">
+                    <h3 class="text-lg font-semibold">About Us</h3>
+                    <textarea class="w-full border rounded p-2 h-40" placeholder="Write About Us content..."></textarea>
+                    <button onclick="showSuccess()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">Save About Us</button>
+                </div>
+                <div class="bg-white p-6 rounded shadow-md space-y-4">
+                    <h3 class="text-lg font-semibold">Terms & Conditions</h3>
+                    <textarea class="w-full border rounded p-2 h-40" placeholder="Write Terms and Conditions..."></textarea>
+                    <button onclick="showSuccess()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">Save Terms</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="announce" class="tab-content hidden">
+            <h2 class="text-2xl font-semibold mb-3">Announcement</h2>
+            <div class="bg-white p-6 rounded shadow-md space-y-4">
+                <input type="text" placeholder="Announcement Title" class="block w-full border rounded p-2">
+                <textarea placeholder="Popup Message" class="block w-full border rounded p-2 h-24"></textarea>
+                <select class="w-full border rounded p-2">
+                    <option>Show as Top Bar</option>
+                    <option>Show as Center Popup</option>
+                </select>
+                <button onclick="showSuccess()" class="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700">Create Announcement</button>
+            </div>
+        </div>
+
+        <div id="seo" class="tab-content hidden">
+            <h2 class="text-2xl font-semibold mb-3">about us </h2>
+            <div class="bg-white p-6 rounded shadow-md space-y-4">
+                <input type="text" placeholder="Meta Title" class="block w-full border rounded p-2">
+                <input type="text" placeholder="Meta Description" class="block w-full border rounded p-2">
+                <input type="text" placeholder="Meta Keywords (comma separated)" class="block w-full border rounded p-2">
+                <button onclick="showSuccess()" class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-900">Save SEO</button>
+            </div>
+        </div>
+
+        <div id="footerContact" class="tab-content">
+            <h2 class="text-2xl font-semibold mb-3">Footer / Contact Information</h2>
+            <div class="bg-white p-6 rounded shadow-md space-y-4">
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">Contact Us Settings</h3>
+                    <input type="text" id="contact_email" placeholder="Email Address (ABC@gmail.com)" class="block w-full border rounded p-2 mb-2">
+                    <input type="text" id="contact_phone" placeholder="Phone Number (7092984349)" class="block w-full border rounded p-2 mb-2">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Map Integration Type:</label>
+                        <label class="inline-flex items-center mr-4">
+                            <input type="radio" class="form-radio" name="map_type" value="link" onchange="toggleMapFields()"> Link URL
+                        </label>
+                        <label class="inline-flex items-center mr-4">
+                            <input type="radio" class="form-radio" name="map_type" value="embed" onchange="toggleMapFields()"> Embed Code
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" class="form-radio" name="map_type" value="address" onchange="toggleMapFields()"> Address Fields
+                        </label>
+                    </div>
+                    <input type="url" id="map_url" placeholder="Map URL" class="block w-full border rounded p-2 mt-2 hidden">
+                    <textarea id="map_embed_code" placeholder="Map Embed Code" class="block w-full border rounded p-2 h-24 mt-2 hidden"></textarea>
+                    <input type="text" id="map_street" placeholder="Street Address" class="block w-full border rounded p-2 mt-2 hidden">
+                    <input type="text" id="map_city" placeholder="City" class="block w-full border rounded p-2 mt-2 hidden">
+                    <input type="text" id="map_state" placeholder="State" class="block w-full border rounded p-2 mt-2 hidden">
+                    <input type="text" id="map_zip" placeholder="Zip Code" class="block w-full border rounded p-2 mt-2 hidden">
+                    <button onclick="saveFooterContactInfo()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 mt-4">Save Contact Info</button>
+                </div>
+
+                <div class="mt-6">
+                    <h3 class="text-lg font-semibold mb-2">Connect With Us Settings</h3>
+                    <input type="url" id="instagram_url" placeholder="Instagram URL" class="block w-full border rounded p-2 mb-2">
+                    <input type="url" id="twitter_url" placeholder="X (Twitter) URL" class="block w-full border rounded p-2 mb-2">
+                    <input type="url" id="facebook_url" placeholder="Facebook URL" class="block w-full border rounded p-2 mb-2">
+                    <button onclick="saveSocialLinks()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 mt-4">Save Social Links</button>
+                </div>
+
+                <div class="mt-6">
+                    <h3 class="text-lg font-semibold mb-2">Newsletter Settings</h3>
+                    <input type="text" id="newsletter_heading" placeholder="Newsletter Heading (Stay Updated)" class="block w-full border rounded p-2 mb-2">
+                    <textarea id="newsletter_description" placeholder="Newsletter Description (Sign up now...)" class="block w-full border rounded p-2 h-24 mb-2"></textarea>
+                    <input type="url" id="newsletter_readmore_url" placeholder="'Read more' Link URL (#)" class="block w-full border rounded p-2 mb-2">
+                    <button onclick="saveNewsletterInfo()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 mt-4">Save Newsletter Info</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showSection(id, btn) {
+            const tabs = document.querySelectorAll(".tab-content");
+            tabs.forEach(tab => tab.classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+
+            const buttons = document.querySelectorAll(".tab-btn");
+            buttons.forEach(b => b.classList.remove("bg-blue-600", "text-purple-600"));
+            btn.classList.add("bg-blue-600", "text-purple-600");
+
+        }
+
+        function showSuccess() {
+            const alert = document.getElementById("successAlert");
+            alert.style.display = "block";
+            setTimeout(() => {
+                alert.style.display = "none";
+            }, 2000);
+        }
+
+        function toggleMapFields() {
+            const mapType = document.querySelector('input[name="map_type"]:checked').value;
+            const urlField = document.getElementById('map_url');
+            const embedField = document.getElementById('map_embed_code');
+            const addressFields = document.querySelectorAll('#map_street, #map_city, #map_state, #map_zip');
+
+            urlField.classList.add('hidden');
+            embedField.classList.add('hidden');
+            addressFields.forEach(field => field.classList.add('hidden'));
+
+            if (mapType === 'link') {
+                urlField.classList.remove('hidden');
+            } else if (mapType === 'embed') {
+                embedField.classList.remove('hidden');
+            } else if (mapType === 'address') {
+                addressFields.forEach(field => field.classList.remove('hidden'));
+            }
+        }
+
+        async function saveFooterContactInfo() {
+            const email = document.getElementById('contact_email').value;
+            const phone = document.getElementById('contact_phone').value;
+            const mapType = document.querySelector('input[name="map_type"]:checked')?.value;
+            let mapData = {};
+
+            if (mapType === 'link') {
+                mapData.url = document.getElementById('map_url').value;
+            } else if (mapType === 'embed') {
+                mapData.embed = document.getElementById('map_embed_code').value;
+            } else if (mapType === 'address') {
+                mapData = {
+                    street: document.getElementById('map_street').value,
+                    city: document.getElementById('map_city').value,
+                    state: document.getElementById('map_state').value,
+                    zip: document.getElementById('map_zip').value
+                };
+            }
+
+            const data = {
+                contact_email: email,
+                contact_phone: phone,
+                map_type: mapType,
+                map_data: mapData
+            };
+
+            const response = await fetch('/api/save-footer-contact', { // Replace with your actual API endpoint
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            });
+
+            if (response.ok) {
+                showSuccess();
+            } else {
+                alert('Error saving contact info.');
+            }
+        }
+
+        async function saveSocialLinks() {
+            const instagram = document.getElementById('instagram_url').value;
+            const twitter = document.getElementById('twitter_url').value;
+            const facebook = document.getElementById('facebook_url').value;
+
+            const data = {
+                instagram_url: instagram,
+                twitter_url: twitter,
+                facebook_url: facebook
+            };
+
+            const response = await fetch('/api/save-social-links', { // Replace with your actual API endpoint
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            });
+
+            if (response.ok) {
+                showSuccess();
+            } else {
+                alert('Error saving social links.');
+            }
+        }
+
+        async function saveNewsletterInfo() {
+            const heading = document.getElementById('newsletter_heading').value;
+            const description = document.getElementById('newsletter_description').value;
+            const readmoreUrl = document.getElementById('newsletter_readmore_url').value;
+
+            const data = {
+                newsletter_heading: heading,
+                newsletter_description: description,
+                newsletter_readmore_url: readmoreUrl
+            };
+
+            const response = await fetch('/api/save-newsletter', { // Replace with your actual API endpoint
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            });
+
+            if (response.ok) {
+                showSuccess();
+            } else {
+                alert('Error saving newsletter info.');
+            }
+        }
+
+        // Initially show the Footer / Contact Info tab
+        showSection('footerContact', document.querySelector('.tab-btn[onclick*="footerContact"]'));
+
+        // Initialize map fields based on selection (if any is pre-selected)
+        const initialMapType = document.querySelector('input[name="map_type"]:checked')?.value;
+        if (initialMapType) {
+            toggleMapFields();
+        }
+    </script>
+</body>
+</html>

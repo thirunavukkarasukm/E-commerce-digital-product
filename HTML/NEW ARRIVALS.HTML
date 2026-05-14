@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>New Arrival - Spring Jacket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Header -->
+  <header class="bg-white shadow sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="text-xl font-bold">WearX</div>
+      <nav class="space-x-4 text-sm font-medium">
+        <a href="new-arrivals.html" class="hover:text-blue-600">New Arrivals</a>
+        <a href="trending.html" class="hover:text-blue-600">Trending</a>
+        <a href="men.html" class="hover:text-blue-600">Men</a>
+        <a href="kids.html" class="hover:text-blue-600">Kids</a>
+        <a href="brand.html" class="hover:text-blue-600">Brand</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Title & Filter -->
+  <section class="max-w-7xl mx-auto px-4 py-6">
+    <div class="flex justify-between items-center">
+      <h2 class="text-xl font-semibold">New Arrival - Spring Jacket</h2>
+      <div class="relative">
+        <button onclick="toggleFilter()" class="bg-gray-200 px-4 py-2 rounded-md">
+          FILTER ▼
+        </button>
+
+        <!-- Filter Dropdown -->
+        <div id="filterMenu" class="hidden absolute right-0 mt-2 w-64 bg-white shadow-md rounded-lg p-4 z-40">
+          <div class="space-y-3 text-sm">
+            <div><strong>Price Range</strong></div>
+            <input type="number" placeholder="Min" class="border px-2 py-1 w-24" />
+            <input type="number" placeholder="Max" class="border px-2 py-1 w-24" />
+
+            <div><strong>Brand</strong></div>
+            <label><input type="checkbox" /> WES CASUAL</label><br>
+            <label><input type="checkbox" /> POLO</label><br>
+            <label><input type="checkbox" /> ETA</label>
+
+            <div><strong>Climate</strong></div>
+            <label><input type="checkbox" /> HOT</label><br>
+            <label><input type="checkbox" /> COLD</label><br>
+            <label><input type="checkbox" /> RAINY</label>
+
+            <div><strong>Fabric</strong></div>
+            <label><input type="checkbox" /> JEANS</label><br>
+            <label><input type="checkbox" /> LINEN</label><br>
+            <label><input type="checkbox" /> COTTON</label>
+
+            <div><strong>Fit</strong></div>
+            <label><input type="checkbox" /> REGULAR FIT</label><br>
+            <label><input type="checkbox" /> SLIM FIT</label><br>
+            <label><input type="checkbox" /> OVERSIZED</label>
+
+            <button onclick="applyFilters()" class="mt-4 w-full bg-blue-600 text-white py-2 rounded-md">Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-8">
+      <!-- Sample Card -->
+      <div class="bg-white shadow rounded-lg p-4 text-center">
+        <div class="h-40 bg-gray-200 mb-4 flex items-center justify-center">
+          <span class="text-gray-400">Image</span>
+        </div>
+        <div class="font-medium">Product Name</div>
+        <div class="text-sm text-gray-600">₹999</div>
+      </div>
+
+      <!-- Repeat this card for more products (can generate dynamically later) -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white mt-10 py-6 shadow-inner">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm text-gray-500">
+      © 2025 WearX. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- JS for dropdown toggle -->
+  <script>
+    function toggleFilter() {
+      document.getElementById('filterMenu').classList.toggle('hidden');
+    }
+
+    function applyFilters() {
+      // You can dynamically filter products here based on inputs
+      alert("Filter Applied! (Functionality to be connected with data)");
+      document.getElementById('filterMenu').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>

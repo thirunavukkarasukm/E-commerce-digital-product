@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WearX Admin - Live Orders</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 2rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      display: none;
+    }
+    .popup.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+<div class="flex h-screen">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-lg flex flex-col fixed h-full">
+    <div class="p-6">
+      <h1 class="text-2xl font-bold text-center text-purple-700">WearX</h1>
+    </div>
+    <nav class="flex-1 space-y-1 px-2">
+      <a href="live-orders.html" class="flex items-center p-3 text-white bg-purple-600 rounded"><i class="fas fa-shopping-cart mr-3"></i> Live Orders</a>
+      <a href="product-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-box mr-3"></i> Product Management</a>
+      <a href="" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-users mr-3"></i> User Management</a>
+      <a href="sales-analysis.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-chart-line mr-3"></i> Sales Analysis</a>
+      <a href="report-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-file-alt mr-3"></i> Report Management</a>
+      <a href="content-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-edit mr-3"></i> Content Management</a>
+      <a href="payment-setup.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-credit-card mr-3"></i> Payment Setup</a>
+      <a href="profile.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-user mr-3"></i> Profile</a>
+      <a href="#" class="mt-auto flex items-center p-3 hover:bg-red-100 rounded text-red-500"><i class="fas fa-sign-out-alt mr-3"></i> Logout</a>
+    </nav>
+  </aside>
+
+   <!-- Main content -->
+   <main class="ml-64 w-full p-6 transition-all">
+    <!-- Header -->
+    <header class="bg-white shadow px-6 py-4 flex justify-between items-center rounded">
+      <h2 class="text-2xl font-bold text-purple-700">Live Order</h2>
+      <div class="flex items-center space-x-4">
+        <span>Admin</span>
+        <img src="#" alt="img" class="w-10 h-10 rounded-full" />
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="p-8 space-y-8">
+      <!-- Summary -->
+      <section>
+        <h3 class="text-xl font-bold mb-4">Today's Order Overview</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white p-4 shadow rounded hover:animate-pulse">
+                <h4 class="font-semibold text-lg">jeans Sold</h4>
+            <p class="text-2xl text-purple-600 font-bold">50</p>
+          </div>
+          <div class="bg-white p-4 shadow rounded hover:animate-pulse">
+            <h4 class="font-semibold text-lg">Pants Sold</h4>
+            <p class="text-2xl text-purple-600 font-bold">45</p>
+          </div>
+          <div class="bg-white p-4 shadow rounded">
+            <h4 class="font-semibold text-lg">Total Orders</h4>
+            <p class="text-2xl text-purple-600 font-bold">95</p>
+          </div>
+          <div class="bg-white p-4 shadow rounded">
+            <h4 class="font-semibold text-lg">Pending Orders</h4>
+            <p class="text-2xl text-yellow-500 font-bold">12</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-4 shadow rounded">
+          <h4 class="font-semibold mb-2">Top Selling Regions</h4>
+          <canvas id="regionChart"></canvas>
+        </div>
+        <div class="bg-white p-4 shadow rounded">
+          <h4 class="font-semibold mb-2">Sales Growth</h4>
+          <canvas id="salesChart"></canvas>
+        </div>
+        <div class="bg-white p-4 shadow rounded">
+          <h4 class="font-semibold mb-2">Payment Modes</h4>
+          <canvas id="paymentChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Latest Orders -->
+      <section>
+        <h3 class="text-xl font-bold mb-4">Latest Orders</h3>
+        <table class="w-full table-auto bg-white rounded shadow text-sm">
+          <thead>
+            <tr class="bg-purple-600 text-white">
+              <th class="p-3 text-left">Order ID</th>
+              <th class="p-3 text-left">Product</th>
+              <th class="p-3 text-left">Customer</th>
+              <th class="p-3 text-left">Status</th>
+              <th class="p-3 text-left">Date</th>
+              <th class="p-3 text-left">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b hover:bg-gray-50">
+              <td class="p-3">#00991</td>
+              <td>Blue Denim Jacket</td>
+              <td>Arjun R</td>
+              <td><span class="text-green-500 font-semibold">Delivered</span></td>
+              <td>Apr 6, 2025</td>
+              <td><button onclick="openPopup('Blue Denim Jacket', 'UPI', 'Apr 6, 2025')" class="text-blue-600 hover:underline">View</button></td>
+            </tr>
+            <tr class="border-b hover:bg-gray-50">
+              <td class="p-3">#00992</td>
+              <td>Black Track Pants</td>
+              <td>Priya K</td>
+              <td><span class="text-yellow-500 font-semibold">Pending</span></td>
+              <td>Apr 6, 2025</td>
+              <td><button onclick="openPopup('Black Track Pants', 'Cash on Delivery', 'Apr 6, 2025')" class="text-blue-600 hover:underline">View</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Order Details Popup -->
+      <div id="orderPopup" class="popup">
+        <h3 class="text-xl font-bold mb-2">Order Details</h3>
+        <p><strong>Product:</strong> <span id="popupProduct"></span></p>
+        <p><strong>Payment:</strong> <span id="popupPayment"></span></p>
+        <p><strong>Date:</strong> <span id="popupDate"></span></p>
+        <button onclick="closePopup()" class="mt-4 px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">Close</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  function openPopup(product, payment, date) {
+    document.getElementById("popupProduct").textContent = product;
+    document.getElementById("popupPayment").textContent = payment;
+    document.getElementById("popupDate").textContent = date;
+    document.getElementById("orderPopup").classList.add("active");
+  }
+
+  function closePopup() {
+    document.getElementById("orderPopup").classList.remove("active");
+  }
+
+  new Chart(document.getElementById('regionChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Chennai', 'Bangalore', 'Mumbai', 'Delhi', 'Hyderabad'],
+      datasets: [{
+        label: 'Orders',
+        data: [25, 30, 20, 18, 22],
+        backgroundColor: 'rgba(124, 58, 237, 0.7)'
+      }]
+    },
+    options: { responsive: true, scales: { y: { beginAtZero: true } } }
+  });
+
+  new Chart(document.getElementById('salesChart'), {
+    type: 'line',
+    data: {
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      datasets: [{
+        label: 'Sales',
+        data: [50, 40, 60, 70, 60, 90],
+        borderColor: 'rgb(124, 58, 237)',
+        fill: false
+      }]
+    }
+  });
+
+  new Chart(document.getElementById('paymentChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['UPI', 'Card', 'COD'],
+      datasets: [{
+        label: 'Payment Methods',
+        data: [45, 35, 20],
+        backgroundColor: ['#7c3aed', '#4ade80', '#facc15']
+      }]
+    }
+  });
+
+    // Add these new functions above the existing charts code
+    let orders = [
+      {
+        id: '#00991',
+        product: 'Blue Denim Jacket',
+        customer: 'Arjun R',
+        status: 'delivered',
+        date: 'Apr 6, 2025',
+        payment: 'UPI',
+        address: '123 Main St, Chennai',
+        items: 2,
+        total: '₹2999'
+      },
+      // Add more sample orders
+    ];
+    
+    function initTable() {
+      const tbody = document.querySelector('tbody');
+      tbody.innerHTML = orders.map(order => `
+        <tr class="border-b hover:bg-gray-50">
+          <td class="p-3">${order.id}</td>
+          <td>${order.product}</td>
+          <td>${order.customer}</td>
+          <td><span class="${getStatusClass(order.status)}">${order.status}</span></td>
+          <td>${order.date}</td>
+          <td>
+            <button onclick="openPopupFull('${order.id}')" 
+                    class="text-purple-600 hover:underline">
+              View
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+    
+    function getStatusClass(status) {
+      const classes = {
+        delivered: 'text-green-500 font-semibold',
+        pending: 'text-yellow-500 font-semibold',
+        shipped: 'text-blue-500 font-semibold'
+      };
+      return classes[status] || '';
+    }
+    
+    // Enhanced Popup with Tabs
+    function openPopupFull(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      const popup = document.getElementById('orderPopup');
+      popup.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex justify-between items-start">
+            <h3 class="text-xl font-bold">Order ${order.id}</h3>
+            <button onclick="closePopup()" class="text-gray-500 hover:text-gray-700">&times;</button>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p class="font-semibold">Product:</p>
+              <p>${order.product}</p>
+            </div>
+            <div>
+              <p class="font-semibold">Customer:</p>
+              <p>${order.customer}</p>
+            </div>
+            <div>
+              <p class="font-semibold">Payment:</p>
+              <p>${order.payment}</p>
+            </div>
+            <div>
+              <p class="font-semibold">Total:</p>
+              <p>${order.total}</p>
+            </div>
+          </div>
+          
+          <div class="mt-4">
+            <p class="font-semibold">Shipping Address:</p>
+            <p>${order.address}</p>
+          </div>
+          
+          <div class="mt-6 flex gap-2 justify-end">
+            <button onclick="closePopup()" 
+                    class="px-4 py-2 bg-gray-100 rounded hover:bg-gray-200">
+              Close
+            </button>
+          </div>
+        </div>
+      `;
+      popup.classList.add('active');
+    }
+    
+    // Add search functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      initTable();
+      
+      // Add search input after the "Latest Orders" heading
+      const heading = document.querySelector('h3:text-xl');
+      const searchHtml = `
+        <div class="mb-4 flex gap-2">
+          <input type="text" id="orderSearch" 
+                 placeholder="Search orders..." 
+                 class="px-4 py-2 border rounded-lg w-64">
+          <select id="statusFilter" class="px-4 py-2 border rounded-lg">
+            <option value="all">All Statuses</option>
+            <option value="delivered">Delivered</option>
+            <option value="pending">Pending</option>
+          </select>
+        </div>
+      `;
+      heading.insertAdjacentHTML('afterend', searchHtml);
+    
+      // Add search/filter functionality
+      document.getElementById('orderSearch').addEventListener('input', filterOrders);
+      document.getElementById('statusFilter').addEventListener('change', filterOrders);
+    });
+    
+    function filterOrders() {
+      const searchTerm = document.getElementById('orderSearch').value.toLowerCase();
+      const statusFilter = document.getElementById('statusFilter').value;
+      
+      document.querySelectorAll('tbody tr').forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const status = row.querySelector('td:nth-child(4)').textContent.toLowerCase();
+        const showRow = text.includes(searchTerm) && 
+                       (statusFilter === 'all' || status === statusFilter);
+        row.style.display = showRow ? '' : 'none';
+      });
+    }
+    
+    // Add real-time updates
+    let lastUpdate = new Date();
+    setInterval(() => {
+      document.querySelectorAll('.text-2xl').forEach(el => {
+        el.textContent = Math.floor(Math.random() * 100); // Simulate live updates
+      });
+      lastUpdate = new Date();
+    }, 30000);
+    
+   
+</script>
+
+
+
+ <!-- Add these styles -->
+ <style>
+  .status-filter {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1em;
+  }
+  
+  tr[style="display: none"] {
+    display: none !important;
+  }
+</style>
+</body>
+</html>

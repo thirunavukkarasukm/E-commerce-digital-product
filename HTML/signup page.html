@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WearX Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen bg-yellow-50">
+
+  <!-- Logo -->
+  <div class="absolute top-6 left-6">
+    <img src="img/DALL·E 2025-03-28 11.57.13 - A modern and stylish logo for 'WearX', a men's fashion e-commerce brand. The design should feature a sleek, minimalistic, and bold typography with a f.png" alt="Wear X Logo" class="h-28  P-4">
+</div>
+
+  <!-- Back Button -->
+  <button onclick="window.history.back()" class="absolute top-20 left-40 flex items-center px-4 py-2 text-gray-600 bg-gray-300 rounded-lg hover:bg-gray-400 transition">
+    ⬅ Back
+  </button>
+
+  <!-- Sign-Up Form Container -->
+  <div class="w-[900px] p-12 bg-white rounded-2xl shadow-2xl mt-16">
+    <h2 class="text-4xl font-bold text-center text-gray-800 mb-8">Sign Up</h2>
+
+    <form id="signupForm">
+      <div class="grid grid-cols-2 gap-6">
+        <div>
+          <label class="block mb-2 text-lg text-gray-700 font-semibold">First Name:</label>
+          <input type="text" id="firstName" class="w-full px-5 py-3 text-lg border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter First Name"/>
+          <p class="text-red-500 text-sm mt-1 hidden" id="firstNameError">First Name is required</p>
+        </div>
+
+        <div>
+          <label class="block mb-2 text-lg text-gray-700 font-semibold">Last Name:</label>
+          <input type="text" id="lastName" class="w-full px-5 py-3 text-lg border border-gray-300 rounded-lg" placeholder="Enter Last Name"/>
+          <p class="text-red-500 text-sm mt-1 hidden" id="lastNameError">Last Name is required</p>
+        </div>
+
+        <div>
+          <label class="block mb-2 text-lg text-gray-700 font-semibold">Email ID:</label>
+          <input type="email" id="email" class="w-full px-5 py-3 text-lg border border-gray-300 rounded-lg" placeholder="Enter Email ID"/>
+          <p class="text-red-500 text-sm mt-1 hidden" id="emailError">Valid Email is required</p>
+        </div>
+
+        <div>
+          <label class="block mb-2 text-lg text-gray-700 font-semibold">Password:</label>
+          <input type="password" id="password" class="w-full px-5 py-3 text-lg border border-gray-300 rounded-lg" placeholder="Enter Password"/>
+          <p class="text-red-500 text-sm mt-1 hidden" id="passwordError">Password is required</p>
+        </div>
+
+        <div>
+          <label class="block mb-2 text-lg text-gray-700 font-semibold">Re-Enter Password:</label>
+          <input type="password" id="confirmPassword" class="w-full px-5 py-3 text-lg border border-gray-300 rounded-lg" placeholder="Re-Enter Password"/>
+          <p class="text-red-500 text-sm mt-1 hidden" id="confirmPasswordError">Passwords do not match</p>
+        </div>
+      </div>
+
+      <button type="submit" class="w-full mt-8 bg-blue-600 text-white py-4 text-xl rounded-lg font-semibold hover:bg-blue-700 transition">Create Account</button>
+    </form>
+
+    <div class="mt-6 text-center text-lg">
+      <span>Already Have an Account?</span>
+      <a href="login.html" class="text-blue-600 hover:underline font-semibold">Login</a>
+    </div>
+  </div>
+  <script>
+    const form = document.getElementById("signupForm");
+
+    const firstNameInput = document.getElementById("firstName");
+    const lastNameInput = document.getElementById("lastName");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+
+    const firstNameError = document.getElementById("firstNameError");
+    const lastNameError = document.getElementById("lastNameError");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const confirmPasswordError = document.getElementById("confirmPasswordError");
+
+    // Disable all except first name initially
+    [lastNameInput, emailInput, passwordInput, confirmPasswordInput].forEach(input => input.disabled = true);
+
+    firstNameInput.addEventListener("input", () => {
+        if (firstNameInput.value.trim() !== "") {
+            lastNameInput.disabled = false;
+            firstNameError.classList.add("hidden");
+        } else {
+            lastNameInput.disabled = true;
+        }
+    });
+
+    lastNameInput.addEventListener("focus", () => {
+        if (firstNameInput.value.trim() === "") {
+            firstNameError.textContent = "Please enter First Name first";
+            firstNameError.classList.remove("hidden");
+            lastNameInput.blur();
+        } else {
+            firstNameError.classList.add("hidden");
+        }
+    });
+
+    lastNameInput.addEventListener("input", () => {
+        if (lastNameInput.value.trim() !== "") {
+            emailInput.disabled = false;
+        } else {
+            emailInput.disabled = true;
+        }
+    });
+
+    emailInput.addEventListener("focus", () => {
+        if (lastNameInput.value.trim() === "") {
+            lastNameError.textContent = "Please enter Last Name first";
+            lastNameError.classList.remove("hidden");
+            emailInput.blur();
+        } else {
+            lastNameError.classList.add("hidden");
+        }
+    });
+
+    emailInput.addEventListener("input", () => {
+        if (emailInput.value.trim() !== "") {
+            passwordInput.disabled = false;
+        } else {
+            passwordInput.disabled = true;
+        }
+    });
+
+    passwordInput.addEventListener("focus", () => {
+        if (emailInput.value.trim() === "") {
+            emailError.textContent = "Please enter Email first";
+            emailError.classList.remove("hidden");
+            passwordInput.blur();
+        } else {
+            emailError.classList.add("hidden");
+        }
+    });
+
+    passwordInput.addEventListener("input", () => {
+        if (passwordInput.value.trim() !== "") {
+            confirmPasswordInput.disabled = false;
+        } else {
+            confirmPasswordInput.disabled = true;
+        }
+    });
+
+    confirmPasswordInput.addEventListener("focus", () => {
+        if (passwordInput.value.trim() === "") {
+            passwordError.textContent = "Please enter Password first";
+            passwordError.classList.remove("hidden");
+            confirmPasswordInput.blur();
+        } else {
+            passwordError.classList.add("hidden");
+        }
+    });
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault(); // Stop actual submission
+
+        let isValid = true;
+
+        // First Name
+        if (firstNameInput.value.trim() === "") {
+            firstNameError.classList.remove("hidden");
+            isValid = false;
+        } else {
+            firstNameError.classList.add("hidden");
+        }
+
+        // Last Name
+        if (lastNameInput.value.trim() === "") {
+            lastNameError.classList.remove("hidden");
+            isValid = false;
+        } else {
+            lastNameError.classList.add("hidden");
+        }
+
+        // Email
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (!emailInput.value.trim().match(emailPattern)) {
+            emailError.textContent = "Valid Email is required";
+            emailError.classList.remove("hidden");
+            isValid = false;
+        } else {
+            emailError.classList.add("hidden");
+        }
+
+        // Password
+        if (passwordInput.value.trim() === "") {
+            passwordError.textContent = "Password is required";
+            passwordError.classList.remove("hidden");
+            isValid = false;
+        } else {
+            passwordError.classList.add("hidden");
+        }
+
+        // Confirm Password
+        if (confirmPasswordInput.value.trim() === "" || confirmPasswordInput.value.trim() !== passwordInput.value.trim()) {
+            confirmPasswordError.textContent = "Passwords do not match";
+            confirmPasswordError.classList.remove("hidden");
+            isValid = false;
+        } else {
+            confirmPasswordError.classList.add("hidden");
+        }
+
+        if (isValid) {
+            // Show Success Popup
+            showSuccessPopup();
+            form.reset();
+            [lastNameInput, emailInput, passwordInput, confirmPasswordInput].forEach(input => input.disabled = true);
+        }
+    });
+
+    function showSuccessPopup() {
+        const popup = document.createElement("div");
+        popup.className = "fixed top-20 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-8 py-6 rounded-xl shadow-xl text-center z-50 animate-bounce";
+        popup.innerHTML = `
+            <h3 class="text-2xl font-bold mb-2">🎉 Account Created Successfully!</h3>
+            <p>Welcome to <span class="font-semibold">WearX</span> – your style journey begins here!</p>
+            <ul class="list-disc mt-3 ml-5 text-left text-sm">
+                <li>Track your fashion orders with ease</li>
+                <li>Get exclusive deals and early access</li>
+                <li>Save your favorite styles to Wishlist</li>
+            </ul>
+        `;
+        document.body.appendChild(popup);
+
+        setTimeout(() => {
+            popup.remove();
+        }, 6000);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WearX Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex h-screen bg-yellow-50">
+
+  <!-- Left Side - Fashion Image -->
+  <div class="w-1/2 h-screen flex items-center justify-center">
+    <img src="img/dark-portrait-handsome-man 1.png" class="h-full w-full object-cover rounded-lg shadow-2xl">
+  </div>
+
+  <!-- Right Side - Login Form -->
+  <div class="w-1/2 flex items-center justify-center">
+    <div class="w-[50%] p-8 bg-white rounded-xl shadow-xl relative">
+
+      <!-- Back Button -->
+      <button onclick="window.history.back()" class="absolute top-4 left-4 text-lg text-gray-600 hover:text-gray-900 transition">⬅ Back</button>
+
+      <!-- Logo -->
+      <div class="flex justify-center mb-4">
+        <img src="img/DALL·E 2025-03-28 11.57.13 - A modern and stylish logo for 'WearX', a men's fashion e-commerce brand. The design should feature a sleek, minimalistic, and bold typography with a f.png" alt="WearX Logo" class="w-24">
+      </div>
+
+      <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Welcome Back</h2>
+
+      <form id="loginForm" onsubmit="return loginUser(event)">
+        <label class="block mb-2 text-base text-gray-700 font-medium">Email ID</label>
+        <input type="email" id="email" required class="w-full px-4 py-3 text-base border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Enter your email">
+        
+        <label class="block mt-3 mb-2 text-base text-gray-700 font-medium">Password</label>
+        <input type="password" id="password" required class="w-full px-4 py-3 text-base border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Enter your password">
+        
+        <div class="mt-2 text-right">
+          <a href="FORGOT.HTML" class="text-base text-purple-600 hover:underline">Forgot Password?</a>
+        </div>
+
+        <!-- Error Message -->
+        <p id="errorMsg" class="mt-2 text-sm text-red-600 hidden">Invalid email or password</p>
+
+        <button type="submit" class="w-full mt-4 bg-purple-600 text-white py-3 text-base rounded-lg font-semibold hover:bg-purple-700 transition">
+          LOGIN
+        </button>
+      </form>
+
+      <div class="mt-4 text-center text-base">
+        <span>New to WearX?</span>
+        <a href="signup page.html" class="text-purple-600 hover:underline font-semibold">Create an Account</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Authentication -->
+  <script>
+    function loginUser(event) {
+      event.preventDefault(); // Prevent default form submission
+  
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+  
+      // Dummy user credentials
+      const dummyAdmin = {
+        email: "admin@wearx.com",
+        password: "123123123"
+      };
+      const dummyUser = {
+        email: "thiru@gmail.com",
+        password: "123123123"
+      };
+  
+      // Admin Login
+      if (email === dummyAdmin.email && password === dummyAdmin.password) {
+        errorMsg.classList.add("hidden");
+        alert("Admin login successful!");
+        window.location.href = "live-orders.html";
+        return false;
+      }
+  
+      // Regular User Login
+      if (email === dummyUser.email && password === dummyUser.password) {
+        errorMsg.classList.add("hidden");
+        alert("User login successful!");
+        window.location.href = "inde-after.html";
+        return false;
+      }
+  
+      // Invalid Credentials
+      errorMsg.classList.remove("hidden");
+      return false;
+    }
+  </script>
+</body>
+</html>

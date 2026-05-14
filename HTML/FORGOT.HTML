@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password - WearX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex h-screen bg-yellow-50">
+
+    <!-- Left Side - Fashion Image -->
+<div class="w-1/2 h-screen flex items-center justify-center">
+    <img src="img/dark-portrait-handsome-man 1.png" class="h-full w-full object-cover rounded-lg shadow-2xl">
+</div>
+
+
+    <!-- Right Side - Forgot Password Form -->
+    <div class="w-1/2 flex items-center justify-center">
+        <div class="w-[600px] h-[915px] p-12 bg-white rounded-2xl shadow-2xl relative">
+            
+
+            <!-- Back Button -->
+            <button onclick="window.history.back()" 
+                class="absolute top-6 left-6 text-lg text-gray-700 hover:text-gray-900 flex items-center">
+                <span class="mr-2 text-2xl">⬅</span> Back
+            </button>
+
+            <!-- Logo -->
+            <div class="flex justify-center mb-6 mt-6">
+                <img src="img/DALL·E 2025-03-28 11.57.13 - A modern and stylish logo for 'WearX', a men's fashion e-commerce brand. The design should feature a sleek, minimalistic, and bold typography with a f.png" alt="WearX Logo" class="w-36">
+            </div>
+
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Forgot Password</h2>
+
+            <form>
+                <label class="block mb-3 text-lg text-gray-700 font-medium">Email ID:</label>
+                <input type="email" class="w-full px-6 py-3 text-lg border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter your email">
+
+                <label class="block mt-6 mb-3 text-lg text-gray-700 font-medium">OTP: <span class="text-sm text-gray-500">(Enter 4-digit code sent to your Email)</span></label>
+                <div class="flex">
+                    <input type="text" class="w-full px-6 py-3 text-lg border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter OTP">
+                    <button type="button" class="ml-2 px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600">Verify</button>
+                </div>
+
+                <label class="block mt-6 mb-3 text-lg text-gray-700 font-medium">New Password:</label>
+                <input type="password" class="w-full px-6 py-3 text-lg border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="New Password">
+
+                <label class="block mt-6 mb-3 text-lg text-gray-700 font-medium">Re-Type Password:</label>
+                <input type="password" class="w-full px-6 py-3 text-lg border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Confirm Password">
+
+                <a href="login.html" class="block mt-4 text-left text-gray-600 hover:text-gray-900 text-lg">⬅ Back to Login</a>
+
+                <a href="login.html" > 
+                <button type="submit" class="w-full mt-6 bg-gray-900 text-white py-3 text-xl rounded-lg font-semibold hover:bg-gray-800 transition">Update Password</button></a>
+                
+            </form>
+            <div class="mt-6 text-center text-lg">
+                <span>New User?</span>
+                <a href="signup page.html" class="text-blue-600 hover:underline font-semibold">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

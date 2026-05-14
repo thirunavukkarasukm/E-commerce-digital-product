@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Dashboard - Wishlist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <div class="flex h-screen">
+    
+     <!-- Sidebar -->
+   <aside class="w-64 bg-white shadow-md flex flex-col justify-between">
+    <div>
+      <div class="text-center py-6 border-b">
+        <h1 class="text-xl font-bold text-indigo-600">WearX</h1>
+      </div>
+    <nav class="space-y-3">
+      <a href="User Dashboard.HTML" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-indigo-100 font-medium">Dashboard</a>
+      <a href="my-orders.html" class="block px-3 py-2 rounded-md hover:bg-indigo-100 text-indigo-700 font-semibold">My Orders</a>
+      <a href="wishlist.html" class="block px-3 py-2 rounded-md bg-indigo-100 text-indigo-700 font-semibold">Wishlist</a>
+      <a href="user profile.html" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-indigo-100 font-medium">Profile</a>
+ 
+    </nav>
+</div>
+<div class="p-4 border-t">
+    <a href="INDE.HTML"><button class="w-full bg-red-100 text-red-600 py-2 rounded-md hover:bg-red-200 font-medium">Logout</button></a>
+  </div>
+  </aside>
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col">
+      
+      <!-- Header -->
+      <header class="bg-white shadow p-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold text-gray-800">User Dashboard</h1>
+        <div class="flex items-center gap-3">
+          <img src="https://i.pravatar.cc/40" alt="User" class="rounded-full w-10 h-10"/>
+          <span class="font-medium text-gray-700">Hello, Thiru!</span>
+        </div>
+      </header>
+
+      <!-- Wishlist Content -->
+      <main class="flex-1 overflow-y-auto p-6">
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6">My Wishlist</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="wishlistItems">
+            <!-- JS will inject wishlist items -->
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const wishlist = [
+      {
+        id: 'WL1',
+        title: 'Slim Fit Polo Shirt',
+        price: '₹899',
+        image: 'https://via.placeholder.com/100/007bff/ffffff?text=POLO'
+      },
+      {
+        id: 'WL2',
+        title: 'Cotton Casual Shirt',
+        price: '₹1,199',
+        image: 'https://via.placeholder.com/100/28a745/ffffff?text=CASUAL'
+      },
+      {
+        id: 'WL3',
+        title: 'Stylish Bomber Jacket',
+        price: '₹2,499',
+        image: 'https://via.placeholder.com/100/ffc107/000000?text=JACKET'
+      },
+      {
+        id: 'WL4',
+        title: 'Denim Jeans',
+        price: '₹1,799',
+        image: 'https://via.placeholder.com/100/6f42c1/ffffff?text=JEANS'
+      },
+    ];
+
+    function renderWishlist() {
+      const container = document.getElementById('wishlistItems');
+      container.innerHTML = '';
+
+      wishlist.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'bg-gray-50 p-4 rounded-lg shadow-sm hover:shadow-md transition border';
+
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" class="w-full h-48 object-cover rounded mb-4">
+          <h3 class="text-lg font-semibold text-gray-800">${item.title}</h3>
+          <p class="text-gray-600 mb-3">${item.price}</p>
+          <div class="flex gap-2">
+            <button class="bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700 text-sm">Move to Cart</button>
+            <button onclick="removeFromWishlist('${item.id}')" class="bg-red-100 text-red-600 px-3 py-1 rounded hover:bg-red-200 text-sm">Remove</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function removeFromWishlist(id) {
+      const index = wishlist.findIndex(item => item.id === id);
+      if (index !== -1) {
+        wishlist.splice(index, 1);
+        renderWishlist();
+      }
+    }
+
+    window.onload = () => renderWishlist();
+
+    
+  </script>
+</body>
+</html>

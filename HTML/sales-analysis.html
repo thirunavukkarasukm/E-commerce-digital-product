@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales Analysis - WearX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="flex bg-gray-100 text-gray-800 h-screen">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-lg flex flex-col fixed h-full">
+    <div class="p-6">
+      <h1 class="text-2xl font-bold text-center text-purple-700">WearX</h1>
+    </div>
+    <nav class="flex-1 space-y-1 px-2">
+      <a href="live-orders.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-shopping-cart mr-3"></i> Live Orders</a>
+      <a href="product-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-box mr-3"></i> Product Management</a>
+      <a href="user-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-users mr-3"></i> User Management</a>
+      <a href="sales-analysis.html" class="flex items-center p-3 bg-purple-600 text-white rounded"><i class="fas fa-chart-line mr-3"></i> Sales Analysis</a>
+      <a href="report-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-file-alt mr-3"></i> Report Management</a>
+      <a href="content-management.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-edit mr-3"></i> Content Management</a>
+      <a href="payment-setup.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-credit-card mr-3"></i> Payment Setup</a>
+      <a href="profile.html" class="flex items-center p-3 hover:bg-purple-100 rounded"><i class="fas fa-user mr-3"></i> Profile</a>
+
+      <a href="#" class="mt-auto flex items-center p-3 hover:bg-red-100 rounded text-red-500"><i class="fas fa-sign-out-alt mr-3"></i> Logout</a>
+    </nav>
+  </aside>
+
+   <!-- Main content -->
+    <main class="ml-64 w-full p-6 transition-all">
+      <!-- Header -->
+      <header class="bg-white shadow px-6 py-4 flex justify-between items-center rounded">
+        <h2 class="text-2xl font-bold text-purple-700">Product Management</h2>
+        <div class="flex items-center space-x-4">
+          <span>Admin</span>
+          <img src="#" alt="img" class="w-10 h-10 rounded-full" />
+        </div>
+      </header>
+    <!-- Filters -->
+   <!-- <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+      <select class="p-2 border rounded"> <!-- Date Range 
+        <option>Last 7 Days</option>
+        <option>Last 30 Days</option>
+        <option>This Month</option>
+        <option>This Year</option>
+      </select>
+      <select class="p-2 border rounded">
+        <option>All Categories</option>
+        <option>Shirts</option>
+        <option>Pants</option>
+        <option>Accessories</option>
+      </select>
+      <select class="p-2 border rounded">
+        <option>All Regions</option>
+        <option>Coimbatore</option>
+        <option>Chennai</option>
+        <option>Bangalore</option>
+      </select>
+      <select class="p-2 border rounded">
+        <option>All Payment Methods</option>
+        <option>UPI</option>
+        <option>Card</option>
+        <option>COD</option>
+      </select>
+    </div>-->
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 m-4">
+      <div class="bg-white p-4 rounded shadow text-center">
+        <h2 class="text-lg font-semibold">Total Sales</h2>
+        <p class="text-2xl font-bold text-purple-600">₹2,45,000</p>
+      </div>
+      <div class="bg-white p-4 rounded shadow text-center">
+        <h2 class="text-lg font-semibold">Orders</h2>
+        <p class="text-2xl font-bold text-purple-600">312</p>
+      </div>
+      <div class="bg-white p-4 rounded shadow text-center">
+        <h2 class="text-lg font-semibold">Revenue</h2>
+        <p class="text-2xl font-bold text-green-600">₹3,20,000</p>
+      </div>
+      <div class="bg-white p-4 rounded shadow text-center">
+        <h2 class="text-lg font-semibold">Customers</h2>
+        <p class="text-2xl font-bold text-blue-600">180</p>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Sales Over Time</h3>
+        <canvas id="salesChart"></canvas>
+      </div>
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Top Selling Products</h3>
+        <canvas id="productChart"></canvas>
+      </div>
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Sales by Region</h3>
+        <canvas id="regionChart"></canvas>
+      </div>
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Payment Methods</h3>
+        <canvas id="paymentChart"></canvas>
+      </div>
+    </div>
+
+   
+
+    <!-- Tables -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Recent Orders</h3>
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left bg-gray-100">
+              <th class="p-2">Order ID</th>
+              <th class="p-2">Customer</th>
+              <th class="p-2">Amount</th>
+              <th class="p-2">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hover:bg-gray-50">
+              <td class="p-2">#12345</td>
+              <td class="p-2">Ravi</td>
+              <td class="p-2">₹1450</td>
+              <td class="p-2 text-green-600">Delivered</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-2">#12346</td>
+              <td class="p-2">Arun</td>
+              <td class="p-2">₹890</td>
+              <td class="p-2 text-yellow-600">Pending</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Top Customers</h3>
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left bg-gray-100">
+              <th class="p-2">Name</th>
+              <th class="p-2">Orders</th>
+              <th class="p-2">Total Spent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hover:bg-gray-50">
+              <td class="p-2">Ravi Kumar</td>
+              <td class="p-2">12</td>
+              <td class="p-2">₹18,900</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-2">Arun Raj</td>
+              <td class="p-2">10</td>
+              <td class="p-2">₹15,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Charts Script -->
+  <script>
+    new Chart(document.getElementById('salesChart'), {
+      type: 'line',
+      data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May"],
+        datasets: [{
+          label: "Sales",
+          data: [12000, 19000, 15000, 22000, 28000],
+          borderColor: "purple",
+          backgroundColor: "rgba(128,0,128,0.1)",
+          fill: true
+        }]
+      }
+    });
+
+    new Chart(document.getElementById('productChart'), {
+      type: 'bar',
+      data: {
+        labels: ["T-Shirts", "Jeans", "Shirts", "Shoes", "Caps"],
+        datasets: [{
+          label: "Units Sold",
+          data: [50, 40, 35, 25, 20],
+          backgroundColor: "rgba(79, 70, 229, 0.7)"
+        }]
+      }
+    });
+
+    new Chart(document.getElementById('regionChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ["Coimbatore", "Chennai", "Bangalore"],
+        datasets: [{
+          data: [50, 30, 20],
+          backgroundColor: ["#8b5cf6", "#ec4899", "#10b981"]
+        }]
+      }
+    });
+
+    new Chart(document.getElementById('paymentChart'), {
+      type: 'pie',
+      data: {
+        labels: ["UPI", "Card", "COD"],
+        datasets: [{
+          data: [40, 35, 25],
+          backgroundColor: ["#22c55e", "#3b82f6", "#f97316"]
+        }]
+      }
+    });
+
+    new Chart(document.getElementById('statusChart'), {
+      type: 'bar',
+      data: {
+        labels: ["Delivered", "Pending", "Cancelled"],
+        datasets: [{
+          label: "Orders",
+          data: [80, 15, 5],
+          backgroundColor: ["#10b981", "#facc15", "#ef4444"]
+        }]
+      }
+    });
+  </script>
+</body>
+</html>

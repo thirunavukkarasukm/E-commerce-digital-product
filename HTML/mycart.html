@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WearX - my cart</title>
+  <link rel="icon" href="img/shopping.png" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .watchlist-card:hover .product-img {
+      transform: scale(1.05);
+    }
+    .watchlist-card:hover .actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-yellow-50">
+
+  <!-- Header -->
+  <header class="bg-white shadow-md py-4 sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center px-6">
+      <!-- Logo -->
+      <div class="flex items-center space-x-3">
+        <img src="img/DALL·E 2025-03-28 11.57.13 - A modern and stylish logo for 'WearX', a men's fashion e-commerce brand. The design should feature a sleek, minimalistic, and bold typography with a f.png" alt="Wear X Logo" class="h-28  P-4">
+        <h1 class="text-3xl font-bold tracking-wider text-gray-800">WEAR X</h1>
+      </div>
+
+      <!-- Search -->
+      <div class="flex-1 mx-10">
+        <input type="text" placeholder="Search for products..." class="w-full border border-gray-300 p-2 rounded-full focus:ring-2 focus:ring-red-500 outline-none">
+      </div>
+
+      <!-- User Menu -->
+      <!-- User Dropdown -->
+<div class="relative">
+    <button id="userBtn" class="bg-red-500 text-white px-4 py-2 rounded-full hover:bg-black transition flex items-center gap-2">
+      👤 user
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </button>
+
+
+    
+    <!-- Dropdown -->
+    <div id="userMenu" class="absolute right-0 mt-2 w-40 bg-white shadow-lg rounded-md hidden z-50">
+      <a href="User Dashboard.HTML" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">User Settings</a>
+      <a href="login.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Logout</a>
+    </div>
+  
+      </div>
+    </div>
+  </header>
+
+  <!-- Back Button (Well-aligned under header) -->
+<div class="container mx-auto px-6 mt-6">
+    <button onclick="history.back()" class="flex items-center text-lg text-gray-600 hover:text-red-500 transition">
+      ← Back
+    </button>
+  </div>
+  
+
+    <div class="max-w-5xl mx-auto bg-white shadow-2xl rounded-xl p-8">
+      <!-- Cart Header with Progress Bar -->
+      <div class="mb-8">
+        <h2 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+          🛒 Your Shopping Cart
+          <span class="text-sm font-normal text-gray-500">(3 items)</span>
+        </h2>
+        
+        <!-- Free Shipping Progress Bar -->
+        <div class="mt-6 bg-gray-100 rounded-full h-4">
+          <div class="bg-gradient-to-r from-purple-500 to-red-500 h-4 rounded-full w-2/3" 
+               style="width: calc((₹2500 / ₹3000) * 100%)">
+            <div class="text-right pr-2 text-xs text-white">
+              ₹500 to free shipping!
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Promo Code Section -->
+      <div class="bg-purple-50 p-4 rounded-lg mb-8 flex flex-col md:flex-row justify-between items-center">
+        <div class="flex items-center gap-3 mb-2 md:mb-0">
+          <span class="text-purple-600 text-2xl">🎁</span>
+          <div>
+            <h4 class="font-semibold">Available Offers</h4>
+            <p class="text-sm text-gray-600">Use code <span class="font-mono bg-purple-100 px-2 py-1 rounded">FLASH20</span> for 20% off</p>
+          </div>
+        </div>
+        <div class="flex gap-2 w-full md:w-auto">
+          <input type="text" placeholder="Enter promo code" 
+                 class="px-4 py-2 border rounded-lg flex-1">
+          <button class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700">
+            Apply
+          </button>
+        </div>
+      </div>
+  
+      <!-- Cart Items -->
+      <div class="space-y-6">
+  
+        <!-- Item 1 -->
+        <div class="flex flex-col md:flex-row items-center justify-between bg-gray-50 p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-4 w-full md:w-auto">
+            <div class="relative">
+              <img src="https://via.placeholder.com/100/FF6B6B/FFFFFF?text=XS" 
+                   alt="Product" 
+                   class="w-24 h-24 object-cover rounded-lg border-2 border-purple-100">
+              <span class="absolute top-0 right-0 bg-red-500 text-white px-2 py-1 text-xs rounded-bl-lg">
+                Best Seller
+              </span>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-lg font-semibold text-gray-800">Classic Blue Shirt</h3>
+              <p class="text-sm text-gray-500">SKU: WEARX-2345</p>
+              <div class="flex gap-2 mt-2">
+                <span class="px-2 py-1 bg-gray-100 rounded-full text-xs">Size: M</span>
+                <span class="px-2 py-1 bg-gray-100 rounded-full text-xs">Color: Navy</span>
+              </div>
+              <div class="mt-2 text-sm text-green-600 flex items-center gap-1">
+                <i class="fas fa-check-circle"></i> In Stock (15+ available)
+              </div>
+            </div>
+          </div>
+  
+          <div class="flex flex-col md:flex-row items-center gap-6 mt-4 md:mt-0 w-full md:w-auto">
+            <div class="flex items-center border rounded-xl overflow-hidden">
+              <button onclick="decreaseQty(this)" 
+                      class="px-3 py-2 text-gray-600 hover:bg-gray-100 transition-colors">
+                −
+              </button>
+              <span class="px-4 py-2 w-12 text-center">1</span>
+              <button onclick="increaseQty(this)" 
+                      class="px-3 py-2 text-gray-600 hover:bg-gray-100 transition-colors">
+                +
+              </button>
+            </div>
+  
+            <div class="text-center">
+              <div class="text-gray-800 font-semibold text-lg">₹899</div>
+              <div class="text-sm text-gray-400 line-through">₹1299</div>
+              <div class="text-green-600 text-sm">31% off</div>
+            </div>
+  
+            <div class="flex gap-4">
+              <button class="text-purple-600 hover:text-purple-700 text-sm" 
+                      onclick="toggleSaveForLater(this)">
+                <i class="far fa-bookmark mr-1"></i> Save
+              </button>
+              <button class="text-red-500 hover:text-red-600 text-sm" 
+                      onclick="removeItem(this)">
+                <i class="far fa-trash-alt mr-1"></i> Remove
+              </button>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Add more items here -->
+  
+      </div>
+  
+      <!-- Summary Section -->
+      <div class="mt-12 pt-6 border-t">
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Order Summary -->
+          <div>
+            <h3 class="text-xl font-semibold mb-4">Order Summary</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between">
+                <span>Subtotal (3 items)</span>
+                <span>₹2697</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Shipping</span>
+                <span class="text-green-600">FREE</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Discount</span>
+                <span class="text-red-600">-₹400</span>
+              </div>
+              <div class="flex justify-between font-bold text-lg pt-3">
+                <span>Total</span>
+                <span>₹2297</span>
+              </div>
+            </div>
+          </div>
+  
+          <!-- Payment Options -->
+          <div>
+            <h3 class="text-xl font-semibold mb-4">Secure Checkout</h3>
+            <div class="space-y-4">
+              <div class="flex gap-3">
+                <button class="flex-1 p-3 border rounded-lg hover:border-purple-500 transition-colors">
+                  <img src="https://cdn-icons-png.flaticon.com/512/179/179457.png" 
+                       alt="PayPal" class="h-6 mx-auto">
+                </button>
+                <button class="flex-1 p-3 border rounded-lg hover:border-purple-500 transition-colors">
+                  <img src="https://cdn-icons-png.flaticon.com/512/349/349221.png" 
+                       alt="Google Pay" class="h-6 mx-auto">
+                </button>
+              </div>
+              <div class="text-center text-gray-500 text-sm">
+                OR
+              </div>
+              <a href="shipping.html"><button class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                Continue to Secure Payment
+              </button></a>
+            </div>
+            <div class="mt-4 flex items-center justify-center gap-2 text-gray-500 text-sm">
+              <i class="fas fa-lock"></i>
+              <span>SSL Encrypted Payment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Saved for Later Section -->
+      <div class="mt-12 pt-6 border-t">
+        <h3 class="text-xl font-semibold mb-4">Saved for Later (2 items)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Saved Item -->
+          <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+            <img src="https://via.placeholder.com/60" 
+                 alt="Product" 
+                 class="w-16 h-16 object-cover rounded-md">
+            <div class="ml-4 flex-1">
+              <h4 class="font-semibold">Formal Black Shoes</h4>
+              <p class="text-gray-500 text-sm">₹1999</p>
+            </div>
+            <button class="text-purple-600 hover:text-purple-700">
+              <i class="fas fa-undo"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <script>
+      // Enhanced quantity controls
+      function increaseQty(btn) {
+        const qtySpan = btn.parentElement.querySelector("span");
+        let qty = parseInt(qtySpan.textContent);
+        qty++;
+        qtySpan.textContent = qty;
+        updateTotal();
+        showToast('Quantity updated');
+      }
+  
+      function decreaseQty(btn) {
+        const qtySpan = btn.parentElement.querySelector("span");
+        let qty = parseInt(qtySpan.textContent);
+        if (qty > 1) {
+          qty--;
+          qtySpan.textContent = qty;
+          updateTotal();
+          showToast('Quantity updated');
+        }
+      }
+  
+      // Enhanced remove item with animation
+      function removeItem(btn) {
+        const item = btn.closest(".flex");
+        item.style.transition = 'all 0.3s ease';
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(-100px)';
+        setTimeout(() => item.remove(), 300);
+        updateTotal();
+        showToast('Item removed from cart');
+      }
+  
+      // Save for later functionality
+      function toggleSaveForLater(btn) {
+        const item = btn.closest(".flex");
+        const savedSection = document.querySelector('#saved-items');
+        btn.innerHTML = btn.innerHTML.includes('Save') ? 
+          '<i class="far fa-bookmark mr-1"></i> Saved' : 
+          '<i class="far fa-bookmark mr-1"></i> Save';
+        item.remove();
+        // Add to saved section
+        showToast('Item moved to Saved for Later');
+      }
+  
+
+        const userBtn = document.getElementById('userBtn');
+        const userMenu = document.getElementById('userMenu');
+      
+        userBtn.addEventListener('click', () => {
+          userMenu.classList.toggle('hidden');
+        });
+      
+        // Optional: Close dropdown if clicked outside
+        document.addEventListener('click', (e) => {
+          if (!userBtn.contains(e.target) && !userMenu.contains(e.target)) {
+            userMenu.classList.add('hidden');
+          }
+        });
+      
+
+
+      // Toast notifications
+      function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'fixed bottom-4 right-4 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg animate-fade-in';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+      }
+  
+      // Enhanced total calculation
+      function updateTotal() {
+        // Add logic to update all totals and progress bar
+      }
+  
+      // Initial calculation
+      updateTotal();
+    </script>
+  
+    <style>
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fade-in 0.3s ease-out;
+      }
+    </style>
+  
+  </body>
+  </html>
+<!-- 📌 Footer Section -->
+<footer class="bg-gray-100 text-gray-800 py-12 border-t border-gray-300">
+    <div class="container mx-auto px-6">
+        
+       
+
+        <!-- 🔹 Middle Section: Navigation Links -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 text-sm py-8 text-center md:text-left">
+            
+            <!-- Shop -->
+            <div>
+                <h3 class="text-lg font-semibold mb-3">SHOP</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-purple-600 transition">Home</a></li>
+                    <li><a href="#" class="hover:text-purple-600 transition">Mens</a></li>
+                    <li><a href="#" class="hover:text-purple-600 transition">Kids</a></li>
+                    <li><a href="#" class="hover:text-purple-600 transition">Sports</a></li>
+                </ul>
+            </div>
+
+            <!-- Sites & Stores -->
+            <div>
+                <h3 class="text-lg font-semibold mb-3">SITES & STORES</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-purple-600 transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-purple-600 transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-purple-600 transition">Size Guide</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Us -->
+            <div>
+                <h3 class="text-lg font-semibold mb-3">CONTACT US</h3>
+                <p>Email: <a href="mailto:ABC@gmail.com" class="text-purple-600 hover:underline">ABC@gmail.com</a></p>
+                <p>Phone: <a href="tel:+7092984349" class="text-purple-600 hover:underline">7092984349</a></p>
+                <p><a href="#" class="text-purple-600 hover:underline">Map</a></p>
+            </div>
+
+            <!-- Social Media -->
+            <div class="text-center md:text-left">
+                <h3 class="text-lg font-semibold mb-3">CONNECT WITH US</h3>
+                <div class="flex justify-center md:justify-start space-x-4 text-xl">
+                    <a href="#" class="hover:text-purple-600 transition">📷</a> <!-- Instagram -->
+                    <a href="#" class="hover:text-purple-600 transition">❌</a> <!-- X (Twitter) -->
+                    <a href="#" class="hover:text-purple-600 transition">📘</a> <!-- Facebook -->
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div>
+                <h3 class="text-lg font-semibold mb-3">Stay Updated</h3>
+                <p>Sign up now and be the first to know about exclusive offers, latest fashion news & style tips!</p>
+                <a href="#" class="text-purple-600 font-semibold hover:underline flex items-center mt-2">
+                    Read more →
+                </a>
+            </div>
+        </div>
+
+
+         <!-- 🔹 Top Section: Help & Contact -->
+         <div class="grid grid-cols-1 md:grid-cols-3 text-center border-b border-gray-300 pb-6">
+            
+            <!-- 📞 Talk to Us -->
+            <div class="flex flex-col items-center space-y-2">
+                <div class="w-12 h-12 flex items-center justify-center border rounded-full">
+                    📞
+                </div>
+                <p class="font-semibold">Talk to Us</p>
+                <a href="tel:18001231444" class="text-purple-600 font-medium hover:underline">1800-123-1444</a>
+            </div>
+
+            <!-- ❓ Help Center -->
+            <div class="flex flex-col items-center space-y-2">
+                <div class="w-12 h-12 flex items-center justify-center border rounded-full">
+                    ❓
+                </div>
+                <p class="font-semibold">Help Centre</p>
+                <a href="#" class="text-purple-600 font-medium hover:underline">help.wearx.com</a>
+            </div>
+
+            <!-- ✉️ Write to Us -->
+            <div class="flex flex-col items-center space-y-2">
+                <div class="w-12 h-12 flex items-center justify-center border rounded-full">
+                    ✉️
+                </div>
+                <p class="font-semibold">Write to Us</p>
+                <a href="mailto:help@wearx.in" class="text-purple-600 font-medium hover:underline">help@wearx.in</a>
+            </div>
+        </div>
+
+        <!-- 🔹 Bottom Section: Branding & Copyright -->
+        <div class="flex flex-col md:flex-row items-center justify-between border-t border-gray-300 pt-6 text-sm text-gray-600">
+            <div class="flex items-center space-x-2">
+                <img src="img/DALL·E 2025-03-28 11.57.13 - A modern and stylish logo for 'WearX', a men's fashion e-commerce brand. The design should feature a sleek, minimalistic, and bold typography with a f.png" alt="WearX Logo" class="h-8"> <!-- Add your logo here -->
+                <p>© 2025 WearX, All Rights Reserved</p>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#" class="hover:underline">Terms & Conditions</a>
+                <a href="#" class="hover:underline">Privacy Policy</a>
+            </div>
+        </div>
+        
+    </div>
+</footer>
+
+</body>
+</html>
